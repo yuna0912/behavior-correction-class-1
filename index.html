@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>행동교정반 — Steam 상점 페이지</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #101a2b;
+  --panel: #17243a;
+  --panel-dark: #0e1827;
+  --blue: #1b75b9;
+  --accent: #66c0f4;
+  --gold: #d8be85;
+  --muted: #9eafc6;
+  --text: #e8eef7;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #263c5e 0%, #121e33 45%, #0a1220 100%);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 최상단 헤더 */
+.top {
+  height: 68px;
+  background: rgba(11, 18, 30, 0.82);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 max(calc((100% - 1440px) / 2), 28px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-size: 21px;
+  color: #e4edf8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #d9e5f5;
+  color: #15253b;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b8c7dc;
+}
+
+.nav a {
+  padding: 23px 0 21px;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: #ffffff;
+}
+
+.nav a.active {
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+}
+
+.account {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  color: #b9c5d5;
+}
+
+.install-btn {
+  background: #233349;
+  border: 1px solid #384e6e;
+  padding: 5px 10px;
+  border-radius: 3px;
+  color: #dce7f5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #66c0f4;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #6db5eb, #243b66);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+/* 메인 3단 레이아웃 (넓을 때: 좌측 - 중앙 - 우측) */
+.layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px 80px;
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr) 190px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* 좌측 사이드바 */
+.left {
+  padding-top: 10px;
+  color: #aebdd1;
+  font-size: 13px;
+  position: sticky;
+  top: 86px;
+  align-self: start;
+}
+
+.left .menu {
+  padding: 12px 12px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.left .menu:hover {
+  background: rgba(43, 77, 122, 0.35);
+  color: #fff;
+}
+
+.menu.active {
+  background: linear-gradient(90deg, #2b4d7a, #253a5d);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.menu .ico {
+  width: 18px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* 중앙 콘텐츠 영역 */
+.center {
+  min-width: 0;
+}
+
+/* 상단 스토어 서브바 */
+.store-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(90deg, rgba(35, 58, 92, 0.85), rgba(22, 38, 63, 0.85));
+  border: 1px solid rgba(102, 192, 244, 0.18);
+  border-radius: 4px;
+  padding: 6px 8px 6px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #d3e1f2;
+}
+
+.store-links a:hover {
+  color: var(--accent);
+}
+
+.searchrow {
+  display: flex;
+  align-items: center;
+  width: 280px;
+  max-width: 100%;
+}
+
+.searchrow input {
+  flex: 1;
+  min-width: 0;
+  background: #182b44;
+  border: 1px solid #335278;
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+  padding: 7px 11px;
+  color: #eaf2ff;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.searchrow input::placeholder {
+  color: #7f99ba;
+  font-style: italic;
+}
+
+.searchrow button {
+  background: #2c7bb6;
+  color: white;
+  border: 1px solid #3c92d1;
+  border-radius: 0 3px 3px 0;
+  height: 31px;
+  padding: 0 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.crumb {
+  font-size: 11.5px;
+  color: #8ea2bf;
+  margin: 0 0 6px;
+}
+
+.game-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px;
+}
+
+/* 메인 히어로 배너 (좌우 넓게 확장 + 인게임 화면 잘림 최소화) */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0d1624;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 540px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(4, 10, 20, 0.65);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 1;
+  filter: brightness(1.06) contrast(1.08) saturate(1.02);
+}
+
+.hero.show-overlay:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 18, 32, 0.78) 0%,
+      rgba(10, 18, 32, 0.36) 45%,
+      rgba(10, 18, 32, 0.04) 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 15, 27, 0.45) 0%,
+      transparent 30%
+    );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 36px 32px 60px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: rgba(14, 21, 34, 0.85);
+  border: 1px solid rgba(114, 141, 179, 0.45);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #e9f0fa;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #e64c58;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #e64c58;
+}
+
+.hero-middle {
+  margin: auto 0;
+  padding: 12px 0;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* logo.gif 위아래 여백을 줄이고 아래 텍스트를 위로 끌어올림 */
+.brand-logo-wrap {
+  width: 100%;
+  margin: -40px 0 -22px 0;
+  text-align: left;
+}
+
+.brand-logo-gif {
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  height: auto;
+  display: block;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+  transform: translateX(-15%);
+}
+
+.desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #dde7f5;
+  margin: 0 0 16px;
+  max-width: 460px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.buyline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 인게임 이미지 선택 시 문구·버튼 숨김 처리 */
+.hero:not(.show-overlay) .overlay-only {
+  display: none;
+}
+
+.buy {
+  border: 0;
+  border-radius: 5px;
+  padding: 13px 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #dce6f2 100%);
+  color: #142840;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy:hover {
+  background: linear-gradient(180deg, #66c0f4 0%, #3b93cc 100%);
+  color: #ffffff;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f4f7fb;
+  margin: 0 4px;
+}
+
+.wish {
+  background: rgba(36, 55, 80, 0.85);
+  border: 1px solid #5c7596;
+  color: #e9f2ff;
+  border-radius: 5px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.wish:hover {
+  background: #334e73;
+  border-color: var(--accent);
+}
+
+/* 갤러리 썸네일 바 */
+.gallery-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 28px;
+}
+
+.gallery {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 30px) / 4);
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb {
+  height: 82px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #2b4261;
+  background: #1b2c44;
+  cursor: pointer;
+  opacity: 0.72;
+  padding: 0;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.thumb:hover {
+  opacity: 0.95;
+}
+
+.thumb.selected {
+  border: 2px solid var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 12px rgba(102, 192, 244, 0.35);
+}
+
+.thumb img,
+.thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.circle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #3c567a;
+  background: rgba(24, 39, 62, 0.9);
+  color: #d4e3f7;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.circle-btn .chev {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+.circle-btn .prev-chev {
+  transform: translate(-1px, -2px);
+}
+
+.circle-btn .next-chev {
+  transform: translate(1px, -2px);
+}
+
+.circle-btn:hover {
+  background: #2b4973;
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* 공통 섹션 타이틀 */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(102, 192, 244, 0.2);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.section-head span {
+  color: #93a8c3;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* 게임 포스터 & 스토리 설명 영역 */
+.story-panel {
+  background: linear-gradient(180deg, rgba(23, 37, 59, 0.92) 0%, rgba(16, 27, 44, 0.95) 100%);
+  border: 1px solid #2a4161;
+  border-radius: 6px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.story-badge {
+  display: inline-block;
+  background: rgba(216, 190, 133, 0.14);
+  border: 1px solid rgba(216, 190, 133, 0.45);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.story-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 18px;
+  line-height: 1.4;
+}
+
+.story-text p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #d6e2f2;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* 플레이 가이드 & 시스템 정보 그리드 */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-card {
+  background: rgba(12, 21, 35, 0.72);
+  border: 1px solid #263c5a;
+  border-radius: 5px;
+  padding: 18px;
+}
+
+.guide-card h4 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guide-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #c2d2e8;
+}
+
+/* 캐러셀 공통 스타일 (캐릭터 소개 & 굿즈 소개) */
+.carousel-box {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 35, 56, 0.95), rgba(14, 23, 38, 0.98));
+  border: 1px solid #2b4363;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(102, 192, 244, 0.45);
+  background: rgba(10, 18, 31, 0.82);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.carousel-arrow:hover {
+  background: #2374b5;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-arrow.prev {
+  left: 14px;
+  padding-bottom: 5px;
+}
+
+.carousel-arrow.next {
+  right: 14px;
+  padding-bottom: 5px;
+}
+
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(9, 16, 28, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot-btn {
+  width: 26px;
+  height: 5px;
+  border-radius: 3px;
+  border: 0;
+  background: #334a6b;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, width 0.2s;
+}
+
+.dot-btn.active {
+  background: var(--accent);
+  width: 38px;
+}
+
+.carousel-counter {
+  font-size: 12px;
+  color: #93a8c3;
+  font-weight: 600;
+}
+
+/* 캐릭터 소개 슬라이드 내부 */
+.char-slide {
+  display: flex;
+  flex-direction: column;
+}
+
+.char-img-wrap {
+  background: #05070c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 48px 0;
+}
+
+.char-img-wrap img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+}
+
+.char-info {
+  padding: 22px 28px 24px;
+  border-top: 1px solid #263b59;
+}
+
+.char-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.char-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.char-spec {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(216, 190, 133, 0.14);
+  border: 1px solid rgba(216, 190, 133, 0.35);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.char-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #d6e2f2;
+}
+
+/* 굿즈 소개 슬라이드 내부 */
+.goods-banner {
+  padding: 18px 24px 0;
+  font-size: 14px;
+  color: #dce8f7;
+  font-weight: 500;
+}
+
+.goods-slide {
+  padding: 18px 54px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.goods-img-wrap {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.goods-img-wrap img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+}
+
+.goods-caption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.goods-caption strong {
+  display: block;
+  font-size: 15px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.goods-caption span {
+  font-size: 12.5px;
+  color: #9cb2cf;
+}
+
+/* 게임 플레이 영상 섹션 */
+.video-panel {
+  background: linear-gradient(180deg, rgba(22, 35, 56, 0.95), rgba(14, 23, 38, 0.98));
+  border: 1px solid #2b4363;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070d17;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-caption {
+  padding: 16px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.video-caption strong {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.video-caption span {
+  font-size: 12.5px;
+  color: #9cb2cf;
+}
+
+/* 우측 찜 목록 사이드바 */
+.right {
+  padding-top: 46px;
+  position: sticky;
+  top: 86px;
+  align-self: start;
+  min-width: 0;
+}
+
+.side-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a5b7cf;
+  margin: 0 0 10px;
+}
+
+.sidegame {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: #c0cde0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+  transition: background 0.2s;
+}
+
+.sidegame:hover {
+  background: rgba(34, 59, 90, 0.45);
+}
+
+.sidegame.active {
+  border: 1px solid #449cd8;
+  background: linear-gradient(90deg, #244063, #1c324f);
+  color: #ffffff;
+}
+
+.sidegame.active::after {
+  content: "›";
+  margin-left: auto;
+  font-size: 18px;
+  color: #84c9f7;
+}
+
+.cover {
+  width: 44px;
+  height: 50px;
+  flex: 0 0 44px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #22354f;
+}
+
+.cover img,
+.cover video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  color: #657b98;
+  font-size: 11.5px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+/* 화면 너비가 1120px 이하로 좁아지면 우측 사이드바가 본문 아래에 표시됨 */
+@media (max-width: 1120px) {
+  .layout {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+  .right {
+    grid-column: 2;
+    position: static;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 820px) {
+  .store-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .searchrow {
+    width: 100%;
+  }
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .top {
+    height: 56px;
+    gap: 16px;
+  }
+  .nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .nav a:nth-child(n+3) {
+    display: none;
+  }
+  .account {
+    display: none;
+  }
+  .layout {
+    display: block;
+    padding: 15px;
+  }
+  .left {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    padding: 0 0 12px;
+  }
+  .left .menu {
+    white-space: nowrap;
+    padding: 9px 12px;
+  }
+  .hero {
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+  .hero-content {
+    padding: 18px;
+    min-height: 320px;
+  }
+  .brand-logo-gif {
+    max-width: 320px;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .char-img-wrap {
+    padding: 10px 16px 0;
+  }
+  .goods-slide {
+    padding: 16px 20px 20px;
+  }
+  .right {
+    position: static;
+    padding-top: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#"><span class="logo-mark">S</span> STEAM</a>
+  <nav class="nav">
+    <a class="active" href="#">상점</a>
+    <a href="#">커뮤니티</a>
+    <a href="#">사용자</a>
+    <a href="#">채팅</a>
+    <a href="#">지원</a>
+  </nav>
+  <div class="account">
+    <button class="install-btn" onclick="alert('Steam이 이미 설치되어 있습니다.')">⬇ Steam 설치</button>
+    <span>사용자 ▾</span>
+    <span class="avatar">✦</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 좌측 메뉴 -->
+  <aside class="left">
+    <a class="menu active" href="#">스토어</a>
+    <a class="menu" href="#story-section">게임 소개</a>
+    <a class="menu" href="#character-section">캐릭터</a>
+    <a class="menu" href="#pv-section">PV 영상</a>
+    <a class="menu" href="#gameplay-section">플레이 영상</a>
+    <a class="menu" href="#goods-section">굿즈</a>
+  </aside>
+
+  <!-- 중앙 메인 영역 -->
+  <section class="center">
+    <!-- 상단 스토어 필터 & 검색 바 -->
+    <div class="store-bar">
+      <div class="store-links">
+        <a href="#">검색 ▾</a>
+        <a href="#">추천 제품 ▾</a>
+        <a href="#">카테고리 ▾</a>
+        <a href="#">하드웨어 ▾</a>
+        <a href="#">플레이 모드 ▾</a>
+        <a href="#">특별 섹션 ▾</a>
+      </div>
+      <div class="searchrow">
+        <input aria-label="상점 검색" placeholder="상점 검색">
+        <button type="button" onclick="alert('검색어나 철자를 다시 확인해 주세요.')" aria-label="상점 검색">
+          <svg viewBox="0 -2 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="crumb">모든 게임 &gt; 시뮬레이션 게임 &gt; 행동교정반</p>
+    <h1 class="game-title">행동교정반</h1>
+
+    <!-- 확대된 메인 히어로 배너 + 움직이는 로고 GIF -->
+    <div id="heroBanner" class="hero show-overlay">
+      <video id="heroVideo" class="hero-bg" src="assets/game.mp4" autoplay loop muted playsinline></video>
+      <img id="heroImage" class="hero-bg" src="assets/game.mp4" alt="행동교정반 메인 이미지" style="display: none;">
+      <div class="hero-content">
+
+
+        <div class="hero-middle">
+          <div class="brand-logo-wrap overlay-only">
+            <img class="brand-logo-gif" src="assets/logo.gif" alt="행동교정반 로고">
+          </div>
+          <p class="desc overlay-only">
+            <strong style="display: inline-block; font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 4px;">
+              12월 기대 받는 신작 ‘행동교정반’ 출시!
+            </strong><br><br>
+            해원명문고등학교 ‘행동교정반’에 모인 네 아이의 이야기.<br>
+            아이들을 몰아 붙이는 학교에 대항해 추리하고 선택지를 골라,<br>
+            소소한 일상을 지켜낼 수 있도록 이끌어 주세요.<br><br>
+            기괴한 교칙들이 조여오는 긴장감과 마음을 어루만지는<br>
+            청춘의 온기가 교차하는 공포 힐링 서사를 지금 만나보세요!
+          </p>
+        </div>
+
+        <div class="buyline overlay-only">
+          <button type="button" class="buy" onclick="alert('구매 페이지 데모입니다.')">구매하기</button>
+          <a
+            class="buy preview-btn"
+            href="https://www.figma.com/proto/1I8gmRLxVgQH7jHxdreZtR/3%ED%8C%80_%ED%96%89%EB%8F%99%EA%B5%90%EC%A0%95%EB%B0%98?node-id=455-7418&t=H58mP8rYlorAWkgE-0&scaling=scale-down&content-scaling=fixed&page-id=35%3A35&starting-point-node-id=455%3A7418&show-proto-sidebar=1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >미리보기</a>
+          <button type="button" class="wish" onclick="alert('선물을 보낼 유저가 존재하지 않습니다.')" title="선물하기" aria-label="선물하기">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+            </svg>
+          </button>
+          <button type="button" class="wish" onclick="this.textContent=this.textContent==='♥'?'♡':'♥'" aria-label="찜하기" title="찜하기">♡</button>
+        </div>
+      </div>
+    </div>
+
+   <!-- 스크린샷 썸네일 갤러리 (총 8장) -->
+    <div class="gallery-wrap">
+      <div class="gallery" aria-label="게임 스크린샷">
+        <!-- 1번 -->
+        <button class="thumb selected" onclick="selectThumb(this, 'assets/game.mp4', 'center center', 'none', true)" aria-label="스크린샷 1">
+          <video src="assets/game.mp4" autoplay loop muted playsinline></video>
+        </button>
+
+        <!-- 2번 -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/챕터1_대화.png', 'center center', 'none', false)" aria-label="스크린샷 2">
+          <img src="assets/챕터1_대화.png" alt="챕터1 대화 화면">
+        </button>
+
+        <!-- 8번: 인게임_화단.png -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/인게임_화단.png', 'center center', 'none', false)" aria-label="스크린샷 3">
+          <img src="assets/인게임_화단.png" alt="인게임 화단 화면">
+        </button>
+
+        <!-- 5번: 인게임_공포복도.png -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/인게임_공포복도.png', 'center center', 'none', false)" aria-label="스크린샷 4">
+          <img src="assets/인게임_공포복도.png" alt="인게임 공포 복도 화면">
+        </button>
+
+        <!-- 3번 -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/인물정보_도하.png', 'center center', 'none', false)" aria-label="스크린샷 5">
+          <img src="assets/인물정보_도하.png" alt="인물정보 화면">
+        </button>
+
+        <!-- 4번 -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/아이템_소지품_쪽지.png', 'center center', 'none', false)" aria-label="스크린샷 6">
+          <img src="assets/아이템_소지품_쪽지.png" alt="소지품 화면">
+        </button>
+
+        <!-- 7번: 인게임_챕터화면.png -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/인게임_챕터화면.png', 'center center', 'none', false)" aria-label="스크린샷 7">
+          <img src="assets/인게임_챕터화면.png" alt="인게임 챕터 화면">
+        </button>
+
+        <!-- 6번: 인게임_선택지.png -->
+        <button class="thumb" onclick="selectThumb(this, 'assets/인게임_선택지.png', 'center center', 'none', false)" aria-label="스크린샷 8">
+          <img src="assets/인게임_선택지.png" alt="인게임 선택지 화면">
+        </button>
+
+      </div>
+      <div class="gallery-nav">
+        <button type="button" class="circle-btn" onclick="stepThumb(-1)" aria-label="이전 썸네일">
+          <span class="chev prev-chev">‹</span>
+        </button>
+        <button type="button" class="circle-btn" onclick="stepThumb(1)" aria-label="다음 썸네일">
+          <span class="chev next-chev">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. 게임 설명 및 플레이 가이드 섹션 -->
+    <div id="story-section" class="section-head">
+      <span>게임 소개 &amp; 세계관</span>
+      <span>STORY &amp; SYSTEM</span>
+    </div>
+    <article class="story-panel">
+      <div class="story-badge">나폴리탄 괴담 기반 스토리형 공포 + 힐링 게임</div>
+      <h2 class="story-title">‘행동교정반’ — 기괴한 교칙 속에서 피어나는 네 아이의 이야기</h2>
+      <div class="story-text">
+        <p>설레는 마음으로 해원명문고등학교에 입학한 네 명의 학생 도하, 혜원, 소현, 예찬. 처음에는 평범한 학교 생활이 시작되는 듯하지만, 곧 이들은 학교의 기준과 어긋나는 이들이 모인다는 ‘행동교정반’에 들어가게 됩니다.</p>
+        <p>행동교정반을 둘러싼 기괴한 나폴리탄 괴담 교칙이 본격적으로 작동하면서, 아이들의 일상에는 서늘한 긴장감이 스며듭니다. 규칙의 압박 속에서 위기를 맞는 순간들이 찾아오지만, 그 틈마다 네 명의 아이들이 함께 만들어가는 소중한 일상들이 작은 힐링의 순간이 됩니다.</p>
+        <p>플레이어는 교칙의 위협 속에서 단서를 모아 올바른 길을 추리하고, 매 순간 주어지는 선택지를 고르며 학교의 비밀을 향해 나아가는 과정을 아이들과 함께하게 됩니다.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>플레이 타임</h4>
+          <p>1회차 기준 약 <strong>8~10시간</strong><br>(플레이어가 고른 선택지에 따라 플레이 흐름과 게임의 엔딩이 달라집니다.)</p>
+        </div>
+        <div class="guide-card">
+          <h4>조작 방식</h4>
+          <p>마우스 클릭 중심의 직관적인 인터랙티브 스토리 진행으로, 복잡한 조작 없이 대사와 단서, 선택지에 집중할 수 있습니다.</p>
+        </div>
+        <div class="guide-card">
+          <h4>공포 수위 안내</h4>
+          <p>기이한 나폴리탄 괴담 교칙과 규칙 압박을 중심으로 한 심리적·규칙 기반 공포를 다룹니다. 점프스케어나 고어보다는 심리적 긴장감과 따뜻한 일상 서사에 초점을 맞추었습니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. 캐릭터 소개 캐러셀 -->
+    <div id="character-section" class="section-head">
+      <span>캐릭터 소개</span>
+      <span>CHARACTER</span>
+    </div>
+    <div class="carousel-box" id="charCarousel">
+      <button class="carousel-arrow prev" onclick="moveCarousel('char', -1)" aria-label="이전 캐릭터">‹</button>
+      <button class="carousel-arrow next" onclick="moveCarousel('char', 1)" aria-label="다음 캐릭터">›</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="charTrack">
+          <!-- 도하 -->
+          <div class="carousel-slide char-slide">
+            <div class="char-img-wrap">
+              <img src="assets/인물소개_캐러셀_도하.png" alt="도하 캐릭터 소개">
+            </div>
+            <div class="char-info">
+              <div class="char-header">
+                <span class="char-name">도하</span>
+                <span class="char-spec">남 / 180cm / ENFP</span>
+              </div>
+              <p class="char-desc">활발한 성격이자 학교의 분위기 메이커로, 장난기가 많으며 임기응변으로 위기를 넘기는 데 능숙합니다. 사람들과 어울릴 때는 에너지가 넘치지만 혼자 남으면 텐션이 급격히 가라앉습니다. 도하가 행동교정반에 들어오게 된 것에는, 겉으로 보이는 것과는 다른 또 하나의 비밀이 숨어 있습니다.</p>
+            </div>
+          </div>
+
+          <!-- 소현 -->
+          <div class="carousel-slide char-slide">
+            <div class="char-img-wrap">
+              <img src="assets/인물소개_캐러셀_소현.png" alt="소현 캐릭터 소개">
+            </div>
+            <div class="char-info">
+              <div class="char-header">
+                <span class="char-name">소현</span>
+                <span class="char-spec">여 / 160cm / INFP</span>
+              </div>
+              <p class="char-desc">겉으로는 조용해 보이지만 입학시험을 상위권으로 통과했을 만큼 공부머리가 좋고 생각이 깊습니다. 타인의 말과 교실의 작은 변화까지 세심하게 기억하는 뛰어난 관찰력을 지녀 결정적인 순간에 핵심을 짚어냅니다. 또한 귀여운 것을 좋아하며 감정이 표정에 쉽게 드러나는 편입니다.</p>
+            </div>
+          </div>
+
+          <!-- 혜원 -->
+          <div class="carousel-slide char-slide">
+            <div class="char-img-wrap">
+              <img src="assets/인물소개_캐러셀_혜원.png" alt="혜원 캐릭터 소개">
+            </div>
+            <div class="char-info">
+              <div class="char-header">
+                <span class="char-name">혜원</span>
+                <span class="char-spec">여 / 172cm / ESTP</span>
+              </div>
+              <p class="char-desc">괴담과 도시전설 마니아이고, 학교의 이상 현상을 잘 알고 있어 기묘한 규칙에 가장 먼저 의문을 품습니다. 위험한 상황에서는 정면돌파를 선호하며 책임감이 강해 탱커 역할을 자처하지만, 다쳐도 아픈 내색을 잘 하지 않아 주변 사람들을 종종 조마조마하게 만듭니다.</p>
+            </div>
+          </div>
+
+          <!-- 예찬 -->
+          <div class="carousel-slide char-slide">
+            <div class="char-img-wrap">
+              <img src="assets/인물소개_캐러셀_예찬.png" alt="예찬 캐릭터 소개">
+            </div>
+            <div class="char-info">
+              <div class="char-header">
+                <span class="char-name">예찬</span>
+                <span class="char-spec">남 / 185cm / INTP</span>
+              </div>
+              <p class="char-desc">바르지 않은 교복 차림, 거친 말투까지 더해져 첫인상은 다가가기 어려운 불량아입니다. 수업을 듣지 않고 어른들에게 반항하는 일이 잦아 행동교정반에 들어왔지만, 명문고 입학시험을 통과할 만큼 뛰어난 지능을 지녔습니다. 또한 힘없는 이들에게는 오히려 다정한 강강약약의 면모를 보이는 성격입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-footer">
+        <div class="carousel-dots" id="charDots"></div>
+        <div class="carousel-counter" id="charCounter">1 / 4</div>
+      </div>
+    </div>
+
+    <!-- 게임 PV 영상 섹션 -->
+    <div id="pv-section" class="section-head">
+      <span>행동교정반 PV 영상</span>
+      <span>PROMOTION VIDEO</span>
+    </div>
+    <div class="video-panel">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/yXmJSuvAcwE"
+          title="행동교정반 게임 PV 영상"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-caption">
+        <strong>행동교정반 공식 PV</strong>
+      </div>
+    </div>
+
+    <!-- 게임 플레이 영상 섹션 -->
+    <div id="gameplay-section" class="section-head">
+      <span>게임 플레이 영상</span>
+      <span>GAME PLAY</span>
+    </div>
+    <div class="video-panel">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/yEtB4_ZRbRg"
+          title="행동교정반 게임 플레이 영상"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-caption">
+        <strong>행동교정반 인게임 플레이 미리보기</strong>
+      </div>
+    </div>
+
+    <!-- 3. 굿즈 소개 캐러셀 -->
+    <div id="goods-section" class="section-head">
+      <span>굿즈 소개</span>
+      <span>OFFICIAL GOODS</span>
+    </div>
+    <div class="carousel-box" id="goodsCarousel">
+      <div class="goods-banner">행동교정반의 신상 굿즈를 지금 바로 만나보세요!</div>
+
+      <button class="carousel-arrow prev" onclick="moveCarousel('goods', -1)" aria-label="이전 굿즈">‹</button>
+      <button class="carousel-arrow next" onclick="moveCarousel('goods', 1)" aria-label="다음 굿즈">›</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="goodsTrack">
+          <!-- 도하 아크릴 스탠드 -->
+          <div class="carousel-slide goods-slide">
+            <div class="goods-img-wrap">
+              <img src="assets/굿즈_아크릴_도하.png" alt="도하 아크릴 스탠드">
+            </div>
+            <div class="goods-caption">
+              <strong>행동교정반 아크릴 스탠드 — 도하</strong>
+              <span>사이즈: 약 70mm × 150mm / 아크릴 두께: 약 3mm</span>
+            </div>
+          </div>
+
+          <!-- 소현 아크릴 스탠드 -->
+          <div class="carousel-slide goods-slide">
+            <div class="goods-img-wrap">
+              <img src="assets/굿즈_아크릴_소현.png" alt="소현 아크릴 스탠드">
+            </div>
+            <div class="goods-caption">
+              <strong>행동교정반 아크릴 스탠드 — 소현</strong>
+              <span>사이즈: 약 70mm × 150mm / 아크릴 두께: 약 3mm</span>
+            </div>
+          </div>
+
+          <!-- SD 아크릴 키링 -->
+          <div class="carousel-slide goods-slide">
+            <div class="goods-img-wrap">
+              <img src="assets/굿즈_아크릴키링.png" alt="SD 아크릴 키링">
+            </div>
+            <div class="goods-caption">
+              <strong>행동교정반 SD 아크릴 키링</strong>
+              <span>사이즈: 약 40mm × 50mm / 아크릴 두께: 약 3mm</span>
+            </div>
+          </div>
+
+          <!-- 학생증 굿즈 -->
+          <div class="carousel-slide goods-slide">
+            <div class="goods-img-wrap">
+              <img src="assets/굿즈_학생증.png" alt="해원명문고등학교 학생증">
+            </div>
+            <div class="goods-caption">
+              <strong>해원명문고등학교 학생증</strong>
+              <span>사이즈: 일반 카드 사이즈</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-footer">
+        <div class="carousel-dots" id="goodsDots"></div>
+        <div class="carousel-counter" id="goodsCounter">1 / 4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 우측 찜 목록 사이드바 -->
+  <aside class="right">
+    <p class="side-title">★ 찜 목록 7</p>
+    <div class="sidegame active">
+      <div class="cover"><video src="assets/game.mp4" autoplay loop muted playsinline></video></div>
+      <b>행동교정반</b>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_문예부.jpeg" alt=""></div>
+      <span>두근두근 문예부!</span>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_리나메.jpeg" alt=""></div>
+      <span>리틀 나이트메어</span>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_44교시.webp" style="filter: hue-rotate(150deg);" alt=""></div>
+      <span>44교시 생존수업</span>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_괴담출근.jpeg" alt=""></div>
+      <span>괴담에 떨어져도 출근...</span>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_먼작귀.webp" alt=""></div>
+      <span>먼작귀</span>
+    </div>
+    <div class="sidegame">
+      <div class="cover"><img src="assets/썸네일_연꽃.webp" style="filter: hue-rotate(210deg);" alt=""></div>
+      <span>해원시 방탈출</span>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  © 2026-2 모션브랜드디자인 3팀 행동교정반 · 게임 포스터 웹페이지
+</footer>
+
+<script>
+// 히어로 갤러리 썸네일 전환 (showOverlay가 true일 때만 문구·버튼 표시)
+function selectThumb(btn, src, pos, filterVal, showOverlay) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('selected'));
+  if (btn) {
+    btn.classList.add('selected');
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+
+  const heroBanner = document.getElementById('heroBanner');
+  if (heroBanner) {
+    heroBanner.classList.toggle('show-overlay', Boolean(showOverlay));
+  }
+
+  const heroImg = document.getElementById('heroImage');
+  const heroVid = document.getElementById('heroVideo');
+  const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+
+  if (isVideo && heroVid) {
+    if (heroImg) heroImg.style.display = 'none';
+    heroVid.style.display = 'block';
+    if (!heroVid.getAttribute('src') || heroVid.getAttribute('src') !== src) {
+      heroVid.src = src;
+    }
+    heroVid.style.objectPosition = pos || 'center center';
+    heroVid.style.filter = filterVal || 'none';
+    heroVid.currentTime = 0;
+    heroVid.play().catch(() => {});
+  } else if (heroImg) {
+    if (heroVid) {
+      heroVid.pause();
+      heroVid.style.display = 'none';
+    }
+    heroImg.style.display = 'block';
+    heroImg.src = src;
+    heroImg.style.objectPosition = pos || 'center center';
+    heroImg.style.filter = filterVal || 'none';
+  }
+}
+
+function stepThumb(dir) {
+  const thumbs = Array.from(document.querySelectorAll('.thumb'));
+  if (!thumbs.length) return;
+  const currentIdx = Math.max(0, thumbs.findIndex(t => t.classList.contains('selected')));
+  const nextIdx = (currentIdx + dir + thumbs.length) % thumbs.length;
+  thumbs[nextIdx].click();
+}
+
+// 캐릭터 & 굿즈 캐러셀 컨트롤러
+const carousels = {
+  char: { index: 0, total: 4 },
+  goods: { index: 0, total: 4 }
+};
+
+function initCarousel(key) {
+  const dotsWrap = document.getElementById(key + 'Dots');
+  if (!dotsWrap) return;
+  const total = carousels[key].total;
+  dotsWrap.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot-btn' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `${i + 1}번 슬라이드로 이동`);
+    dot.onclick = () => goCarousel(key, i);
+    dotsWrap.appendChild(dot);
+  }
+}
+
+function goCarousel(key, newIndex) {
+  const state = carousels[key];
+  if (!state) return;
+  state.index = (newIndex + state.total) % state.total;
+
+  const track = document.getElementById(key + 'Track');
+  if (track) {
+    track.style.transform = `translateX(-${state.index * 100}%)`;
+  }
+
+  const dots = document.querySelectorAll(`#${key}Dots .dot-btn`);
+  dots.forEach((d, idx) => d.classList.toggle('active', idx === state.index));
+
+  const counter = document.getElementById(key + 'Counter');
+  if (counter) {
+    counter.textContent = `${state.index + 1} / ${state.total}`;
+  }
+}
+
+function moveCarousel(key, dir) {
+  const state = carousels[key];
+  if (!state) return;
+  goCarousel(key, state.index + dir);
+}
+
+initCarousel('char');
+initCarousel('goods');
+</script>
+
+</body>
+</html>
